@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цветочный рай · 8 марта</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Навбар Bootstrap -->
+    <nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">🌸 Цветочный рай</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Главная</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Букеты
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#catalog">Все букеты</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#">Свадебные</a></li>
+                            <li><a class="dropdown-item" href="#">Весенние</a></li>
+                            <li><a class="dropdown-item" href="#">Розы</a></li>
+                            <li><a class="dropdown-item" href="#">Полевые</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">О нас</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#promo">Акция</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#deliveryModal">Доставка</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacts">Контакты</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <div class="theme-switch me-3">
+                        <input type="checkbox" id="theme-toggle">
+                        <label for="theme-toggle" class="theme-slider">
+                            <i class="fas fa-sun sun-icon"></i>
+                            <i class="fas fa-moon moon-icon"></i>
+                            <span class="slider-knob"></span>
+                        </label>
+                    </div>
+                    <div class="header__cart" id="cartIcon">
+                        <a href="#" class="header__cart-link" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Корзина</span>
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero-баннер -->
+        <section class="hero" id="hero">
+            <div class="hero__overlay"></div>
+            <div class="container hero__container">
+                <div class="hero__content">
+                    <span class="hero__badge">Скидка 20% до 8 марта</span>
+                    <h1 class="hero__title">Весна начинается <span class="hero__title--gradient">с тебя</span></h1>
+                    <p class="hero__subtitle">Свежие букеты с доставкой. Подарите радость близким в этот прекрасный праздник.</p>
+                    <a href="#catalog" class="btn hero__btn">Заказать подарок</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Каталог (9 товаров) -->
+        <section class="catalog" id="catalog">
+            <div class="container">
+                <h2 class="section-title">Популярные букеты</h2>
+                <div class="row g-4" id="catalog-grid">
+                    <!-- 1. Королевский -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="1" data-name="Королевский" data-price="4200" data-old-price="5200" data-image="https://storage.florist.ru/f/get/supplier/245/products/0/bc/ae/_4af2bae4c64559812151e6a6ad91/800x800/67a3569ee3447.jpg">
+                            <span class="product-card__badge">Хит</span>
+                            <div class="product-card__image">
+                                <img src="https://storage.florist.ru/f/get/supplier/245/products/0/bc/ae/_4af2bae4c64559812151e6a6ad91/800x800/67a3569ee3447.jpg" alt="Букет Королевский" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Королевский</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">24 отзыва</span>
+                            </div>
+                            <p class="product-card__desc">Персиковые розы, гортензия, кустовые хризантемы, эустома</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">5 200 ₽</span>
+                                <span class="product-card__new-price">4 200 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 2. Весенний тюльпан -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="2" data-name="Весенний тюльпан" data-price="3590" data-old-price="5190" data-image="https://avatars.mds.yandex.net/get-mpic/12351018/2a000001953d4ec682f2985cd74fb0d99e0c/orig">
+                            <span class="product-card__badge">Хит</span>
+                            <div class="product-card__image">
+                                <img src="https://avatars.mds.yandex.net/get-mpic/12351018/2a000001953d4ec682f2985cd74fb0d99e0c/orig" alt="Букет Весенний тюльпан" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Весенний тюльпан</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">9 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">15 лавандовых тюльпанов</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">5 190 ₽</span>
+                                <span class="product-card__new-price">3 590 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 3. Нежный сон -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="3" data-name="Нежный сон" data-price="3800" data-old-price="4500" data-image="https://content3.flowwow-images.com/data/flowers/524x524/67/1523907146_16954567.jpg">
+                            <span class="product-card__badge">Новинка</span>
+                            <div class="product-card__image">
+                                <img src="https://content3.flowwow-images.com/data/flowers/524x524/67/1523907146_16954567.jpg" alt="Букет Нежный сон" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Нежный сон</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">5 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">Белые розы, эвкалипт</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">4 500 ₽</span>
+                                <span class="product-card__new-price">3 800 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 4. Цветущий рай -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="4" data-name="Цветущий рай" data-price="3200" data-old-price="4000" data-image="https://avatars.mds.yandex.net/get-mpic/11047949/2a0000018c3966ffd0200d835d5daeb51e32/9hq">
+                            <span class="product-card__badge">Акция</span>
+                            <div class="product-card__image">
+                                <img src="https://avatars.mds.yandex.net/get-mpic/11047949/2a0000018c3966ffd0200d835d5daeb51e32/9hq" alt="Букет Цветущий рай" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Цветущий рай</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+                                <span class="rating-count">17 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">Розы и гвоздики</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">4 000 ₽</span>
+                                <span class="product-card__new-price">3 200 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 5. Весенняя нежность -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="5" data-name="Весенняя нежность" data-price="2900" data-old-price="3600" data-image="https://storage.florist.ru/f/get/supplier/245/products/99/6c/_3d7551faef51705b277997104b0d/800x800/6683dc836cc4b.jpg">
+                            <div class="product-card__image">
+                                <img src="https://storage.florist.ru/f/get/supplier/245/products/99/6c/_3d7551faef51705b277997104b0d/800x800/6683dc836cc4b.jpg" alt="Букет Весенняя нежность" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Весенняя нежность</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">12 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">Хризантемы, альстромерия, эвкалипт</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">3 600 ₽</span>
+                                <span class="product-card__new-price">2 900 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 6. Вечный роман -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="6" data-name="Вечный роман" data-price="4500" data-old-price="5200" data-image="https://content2.flowwow-images.com/data/flowers/524x524/47/1739001953_30232447.jpg">
+                            <span class="product-card__badge">Спецпредложение</span>
+                            <div class="product-card__image">
+                                <img src="https://content2.flowwow-images.com/data/flowers/524x524/47/1739001953_30232447.jpg" alt="Букет Вечный роман" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Вечный роман</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">31 отзыв</span>
+                            </div>
+                            <p class="product-card__desc">Розы, диантус, хризантемы</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">5 200 ₽</span>
+                                <span class="product-card__new-price">4 500 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 7. Безмятежное счастье -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="7" data-name="Безмятежное счастье" data-price="3600" data-old-price="4200" data-image="https://content2.flowwow-images.com/data/flowers/1000x1000/49/1673511168_24509249.jpg">
+                            <span class="product-card__badge">Хит</span>
+                            <div class="product-card__image">
+                                <img src="https://content2.flowwow-images.com/data/flowers/1000x1000/49/1673511168_24509249.jpg" alt="Букет Безмятежное счастье" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Безмятежное счастье</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">8 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">Пионовидные тюльпаны</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">4 200 ₽</span>
+                                <span class="product-card__new-price">3 600 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 8. Таинственное очарование -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="8" data-name="Таинственное очарование" data-price="4100" data-old-price="0" data-image="https://content2.flowwow-images.com/data/flowers/1000x1000/47/1676038996_38875947.jpg">
+                            <div class="product-card__image">
+                                <img src="https://content2.flowwow-images.com/data/flowers/1000x1000/47/1676038996_38875947.jpg" alt="Букет Таинственное очарование" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Таинственное очарование</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">3 отзыва</span>
+                            </div>
+                            <p class="product-card__desc">Ранункулюсы с эвкалиптом</p>
+                            <div class="product-card__price">
+                                <span class="product-card__new-price">4 100 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                    <!-- 9. Романтика -->
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="product-card" data-id="9" data-name="Романтика" data-price="3900" data-old-price="4600" data-image="https://content2.flowwow-images.com/data/flowers/524x524/34/1657763968_64217134.jpg">
+                            <span class="product-card__badge">Акция</span>
+                            <div class="product-card__image">
+                                <img src="https://content2.flowwow-images.com/data/flowers/524x524/34/1657763968_64217134.jpg" alt="Букет Романтика" loading="lazy">
+                            </div>
+                            <h3 class="product-card__title">Романтика</h3>
+                            <div class="product-card__rating">
+                                <span class="rating-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></span>
+                                <span class="rating-count">6 отзывов</span>
+                            </div>
+                            <p class="product-card__desc">Хризантемы, альстромерии, розы и гипсофилы</p>
+                            <div class="product-card__price">
+                                <span class="product-card__old-price">4 600 ₽</span>
+                                <span class="product-card__new-price">3 900 ₽</span>
+                            </div>
+                            <button class="btn product-card__btn add-to-cart"><i class="fas fa-shopping-cart me-2"></i>В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Промо-блок -->
+        <section class="promo" id="promo">
+            <div class="container promo__container">
+                <div class="promo__content">
+                    <h2 class="promo__title">Успей заказать к 8 марта!</h2>
+                    <p class="promo__text">Скидка 15% на все букеты. Предложение действует до 7 марта.</p>
+                    <div class="promo__timer" id="timer">
+                        <div class="timer__item"><span class="timer__number" id="days">00</span><span class="timer__label">дней</span></div>
+                        <div class="timer__item"><span class="timer__number" id="hours">00</span><span class="timer__label">часов</span></div>
+                        <div class="timer__item"><span class="timer__number" id="minutes">00</span><span class="timer__label">минут</span></div>
+                        <div class="timer__item"><span class="timer__number" id="seconds">00</span><span class="timer__label">секунд</span></div>
+                    </div>
+                    <a href="#catalog" class="btn promo__btn">Выбрать букет со скидкой</a>
+                </div>
+                <div class="promo__image">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Красивые розы" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="advantages" id="advantages">
+            <div class="container">
+                <h2 class="section-title">Почему выбирают нас</h2>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3"><div class="advantage-card"><i class="fas fa-leaf advantage-card__icon"></i><h3 class="advantage-card__title">Свежесть 24/7</h3><p class="advantage-card__desc">Цветы срезаются под заказ, чтобы букет радовал как можно дольше.</p></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="advantage-card"><i class="fas fa-truck advantage-card__icon"></i><h3 class="advantage-card__title">Бесплатная доставка</h3><p class="advantage-card__desc">При заказе от 3000 ₽ доставим букет бесплатно в любой район города.</p></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="advantage-card"><i class="fas fa-gift advantage-card__icon"></i><h3 class="advantage-card__title">Авторская упаковка</h3><p class="advantage-card__desc">Каждый букет оформляем в уникальном стиле, который подчеркнёт вашу заботу.</p></div></div>
+                    <div class="col-md-6 col-lg-3"><div class="advantage-card"><i class="fas fa-heart advantage-card__icon"></i><h3 class="advantage-card__title">Открытка в подарок</h3><p class="advantage-card__desc">К каждому заказу — тёплая открытка с вашими словами бесплатно.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Отзывы (карусель) -->
+        <section class="reviews-carousel" id="reviews">
+            <div class="container">
+                <h2 class="section-title">Что говорят наши клиенты</h2>
+                <div id="reviewsCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Отзыв 1"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="1" aria-label="Отзыв 2"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="2" aria-label="Отзыв 3"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="3" aria-label="Отзыв 4"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="4" aria-label="Отзыв 5"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="5" aria-label="Отзыв 6"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="6" aria-label="Отзыв 7"></button>
+                        <button type="button" data-bs-target="#reviewsCarousel" data-bs-slide-to="7" aria-label="Отзыв 8"></button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active"><div class="review-card"><h4 class="review-card__name">Анна</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Заказывала букет для мамы на 8 марта. Доставили точно в срок, цветы свежайшие, упаковка — восторг! Спасибо большое!</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Михаил</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Очень удобно, что можно заказать заранее. Букет «Королевский» превзошёл ожидания, жена счастлива!</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Екатерина</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Покупала «Весеннюю нежность» для подруги. Очень нежный букет, подруга в восторге! Обязательно закажу ещё.</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Дмитрий</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Заказывал букет для девушки, она в восторге! Цветы свежие, доставили вовремя. Спасибо!</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Ольга</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Лучший цветочный магазин! Всегда свежие цветы, приятные цены и быстрая доставка. Рекомендую!</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Сергей</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Не первый раз заказываю, всегда качественно. В этот раз брал «Цветущий рай» — шикарный букет, спасибо!</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Татьяна</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Очень понравился сервис. Курьер вежливый, цветы как на фото. Буду заказывать ещё.</p></div></div>
+                        <div class="carousel-item"><div class="review-card"><h4 class="review-card__name">Иван</h4><div class="review-card__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div><p class="review-card__text">Заказывал срочно, доставили за час. Букет супер, спасибо большое!</p></div></div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Предыдущий</span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#reviewsCarousel" data-bs-slide="next"><span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Следующий</span></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Контакты -->
+        <section class="contacts" id="contacts">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h2 class="section-title text-start">Остались вопросы?</h2>
+                        <p class="contacts__text">Напишите нам, и мы поможем подобрать идеальный букет.</p>
+                        <ul class="contacts__list">
+                            <li><i class="fas fa-phone"></i> +7 (999) 123-45-67</li>
+                            <li><i class="fas fa-envelope"></i> hello@flowerparadise.ru</li>
+                            <li><i class="fas fa-map-marker-alt"></i> г. Москва, ул. Цветочная, д. 1</li>
+                        </ul>
+                        <div class="contacts__social">
+                            <a href="#" class="contacts__social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="contacts__social-link" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                            <a href="#" class="contacts__social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="contacts__form" id="contactForm">
+                            <input type="text" name="name" placeholder="Ваше имя" aria-label="Ваше имя" required>
+                            <input type="tel" name="phone" placeholder="Телефон" aria-label="Телефон" required>
+                            <input type="email" name="email" placeholder="Email" aria-label="Email">
+                            <textarea name="message" placeholder="Ваш вопрос или пожелание" aria-label="Сообщение" rows="4"></textarea>
+                            <button type="submit" class="btn contacts__btn">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="faq" id="faq">
+            <div class="container">
+                <h2 class="section-title">Часто задаваемые вопросы</h2>
+                <div class="accordion" id="faqAccordion">
+                    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">Как долго стоят цветы?</button></h2><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion"><div class="accordion-body">При правильном уходе наши букеты радуют свежестью от 5 до 14 дней. В комплекте с букетом идёт памятка по уходу.</div></div></div>
+                    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">Можно ли заказать букет с доставкой в день заказа?</button></h2><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Да, если вы оформите заказ до 14:00, мы доставим его сегодня. В праздничные дни возможны задержки, уточняйте у оператора.</div></div></div>
+                    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">Какие способы оплаты вы принимаете?</button></h2><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Наличные курьеру, оплата картой на сайте или по ссылке, а также перевод на карту Сбер.</div></div></div>
+                    <div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">Что делать, если цветы не понравились?</button></h2><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion"><div class="accordion-body">Мы всегда идём навстречу клиентам. Если букет оказался не таким, как вы ожидали, свяжитесь с нами в течение 2 часов после доставки — мы предложим замену или вернём деньги.</div></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="footer__logo">🌸 Цветочный рай</div>
+                    <ul class="footer__nav">
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#catalog">Букеты</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#aboutModal">О нас</a></li>
+                        <li><a href="#promo">Акция</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#deliveryModal">Доставка</a></li>
+                        <li><a href="#contacts">Контакты</a></li>
+                    </ul>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer__social-link" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                    <div class="footer__copy">© 2026 Цветочный рай. Все права защищены.</div>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer__right">
+                        <h3 class="footer__form-title">Свяжитесь с нами</h3>
+                        <form class="footer__form" id="footerForm">
+                            <input type="text" name="name" placeholder="Ваше имя" aria-label="Ваше имя" required>
+                            <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+                            <textarea name="message" placeholder="Сообщение" aria-label="Сообщение" rows="3" required></textarea>
+                            <button type="submit" class="btn footer__btn">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно корзины -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel">Ваша корзина</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Блок товаров -->
+                    <div id="cartItemsContainer"></div>
+                    <div id="cartSummary" class="cart-total mt-3 text-end">
+                        <strong>Общая сумма: <span id="cartTotal">0</span> ₽</strong>
+                        <div id="cartSavings" class="text-success small">Экономия: 0 ₽</div>
+                    </div>
+
+                    <!-- Блок формы оплаты (email/телефон) -->
+                    <div id="paymentFormBlock" style="display: none;">
+                        <h5 class="mb-3">Оплата заказа</h5>
+                        <form id="paymentForm" novalidate>
+                            <div class="mb-3">
+                                <label for="paymentEmail" class="form-label">Электронная почта *</label>
+                                <input type="email" class="form-control" id="paymentEmail" required>
+                                <div class="invalid-feedback">Введите корректный email (должен содержать @).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="paymentPhone" class="form-label">Телефон (необязательно)</label>
+                                <input type="tel" class="form-control" id="paymentPhone" placeholder="+7 (___) ___-__-__">
+                                <div class="invalid-feedback">Введите телефон в формате +7 (XXX) XXX-XX-XX.</div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" id="backToCartBtn">← Назад к корзине</button>
+                                <button type="submit" class="btn btn-primary" id="payButton">
+                                    <span class="btn-text">Оплатить <span id="payAmount">0</span> ₽</span>
+                                    <span class="spinner" style="display: none;"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Блок ввода данных карты -->
+                    <div id="cardDataBlock" style="display: none;">
+                        <h5 class="mb-3">Введите данные карты</h5>
+                        <form id="cardForm">
+                            <div class="mb-3">
+                                <label for="cardNumber" class="form-label">Номер карты</label>
+                                <input type="text" class="form-control" id="cardNumber" placeholder="5555 5555 5555 4477" maxlength="19">
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="cardExpiry" class="form-label">Срок</label>
+                                    <input type="text" class="form-control" id="cardExpiry" placeholder="01/30">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="cardCvv" class="form-label">CVV</label>
+                                    <input type="text" class="form-control" id="cardCvv" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="button" class="btn btn-secondary" id="backToEmailBtn">← Назад</button>
+                                <button type="submit" class="btn btn-success" id="confirmPayButton">Подтвердить оплату</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Продолжить покупки</button>
+                    <button type="button" class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно "О нас" -->
+    <div class="modal fade" id="aboutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">О нас</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>«Цветочный рай» — это команда профессиональных флористов, которые создают настоящие шедевры из живых цветов. Мы работаем с 2010 года и за это время порадовали более 50 000 клиентов.</p>
+                    <p>Наши букеты отличаются свежестью, оригинальным дизайном и долговечностью. Мы тщательно отбираем поставщиков и гарантируем, что каждый цветок простоит у вас минимум неделю.</p>
+                    <p>Доставка осуществляется по всему городу ежедневно с 9:00 до 21:00. Мы ценим каждого клиента и всегда готовы предложить индивидуальный подход.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно "Доставка и оплата" -->
+    <div class="modal fade" id="deliveryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Доставка и оплата</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>🚚 Доставка</h4>
+                            <p>• Бесплатная доставка при заказе от 3000 ₽.<br>• Стоимость доставки при заказе до 3000 ₽ — 300 ₽.<br>• Доставка осуществляется ежедневно с 9:00 до 21:00.<br>• Возможна срочная доставка за 2 часа (доплата 500 ₽).</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>💳 Оплата</h4>
+                            <p>• Наличными курьеру.<br>• Банковской картой курьеру (терминал).<br>• Онлайн-оплата на сайте (карты, СБП).<br>• Безналичный расчёт для юридических лиц.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Наш JS -->
+    <script src="index.js"></script>
+</body>
+</html>
